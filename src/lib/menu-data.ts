@@ -1,3 +1,4 @@
+import { getMenuImageUrl } from "./menu-images.functions";
 import { queryOptions } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -58,6 +59,6 @@ export const ordersQueryOptions = queryOptions({
 export async function resolveImageUrl(path: string | null): Promise<string | null> {
   if (!path) return null;
   if (path.startsWith("http")) return path;
-  const { data } = await supabase.storage.from("menu-images").createSignedUrl(path, 60 * 60);
-  return data?.signedUrl ?? null;
+  const { url } = await getMenuImageUrl({ data: { path } });
+  return url;
 }
