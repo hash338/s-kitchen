@@ -6,6 +6,9 @@ import { menuQueryOptions } from "@/lib/menu-data";
 import { BRAND, formatPrice } from "@/lib/brand";
 import { DishImage } from "@/components/DishImage";
 import { useLang } from "@/lib/i18n";
+import { useRef } from "react";
+import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -36,12 +39,26 @@ function Home() {
   const { data: items } = useSuspenseQuery(menuQueryOptions);
   const { t } = useLang();
   const featured = items.filter((item) => item.is_today).slice(0, 6);
+  const root = useRef<HTMLDivElement>(null);
+
+  useGSAP(
+    () => {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+      tl.from("[data-anim=hero-text] > *", { y: 30, opacity: 0, duration: 0.7, stagger: 0.12 })
+        .from("[data-anim=logo]", { scale: 0.8, rotate: -8, opacity: 0, duration: 0.9 }, "-=0.6")
+        .from("[data-anim=card]", { y: 24, opacity: 0, duration: 0.5, stagger: 0.1 }, "-=0.4")
+        .from("[data-anim=dish]", { y: 20, opacity: 0, duration: 0.45, stagger: 0.08 }, "-=0.3");
+      gsap.to("[data-anim=logo]", { y: -10, duration: 2.5, repeat: -1, yoyo: true, ease: "sine.inOut", delay: 1.2 });
+    },
+    { scope: root },
+  );
 
   return (
-    <div>
+    <div ref={root}>
       <section className="relative overflow-hidden border-b border-border/60">
         <div className="mx-auto flex w-full max-w-6xl flex-col items-center gap-10 px-4 py-16 md:flex-row md:py-24">
-          <div className="flex-1 text-center md:text-left">
+          <div data-anim="hero-text" className="flex-1 text-center md:text-left">
             <p className="text-xs font-semibold uppercase tracking-[0.3em] text-gold-soft">
               {t("home.eyebrow")}
             </p>
@@ -73,6 +90,7 @@ function Home() {
           <div className="flex-1">
             <img
               src={logo.url}
+              data-anim="logo"
               alt="S-Kitchen gold hexagon logo"
               className="mx-auto w-64 rounded-2xl shadow-gold sm:w-80"
             />
@@ -111,6 +129,7 @@ function Home() {
             {featured.map((item) => (
               <article
                 key={item.id}
+                data-anim="dish"
                 className="relative overflow-hidden rounded-xl border border-border/60 bg-card"
               >
                 <DishImage
