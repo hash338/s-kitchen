@@ -29,7 +29,7 @@ export const Route = createFileRoute("/menu")({
   component: MenuPage,
   errorComponent: ({ error }) => (
     <div role="alert" className="p-8 text-center text-muted-foreground">
-      {error.message}
+      {error instanceof Error ? error.message : String(error)}
     </div>
   ),
   notFoundComponent: () => <div className="p-8 text-center">No dishes yet.</div>,

@@ -30,7 +30,7 @@ export const Route = createFileRoute("/")({
   component: Home,
   errorComponent: ({ error }) => (
     <div role="alert" className="p-8 text-center text-muted-foreground">
-      {error.message}
+      {error instanceof Error ? error.message : String(error)}
     </div>
   ),
 });
