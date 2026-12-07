@@ -17,6 +17,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { Toaster } from "@/components/ui/sonner";
 import { LanguageProvider } from "@/lib/i18n";
 import { LanguageDialog } from "@/components/LanguageDialog";
+import { PageAnimations } from "@/components/PageAnimations";
 
 function NotFoundComponent() {
   return (
@@ -138,6 +139,7 @@ function RootComponent() {
             </main>
             <SiteFooter />
           </div>
+          <PageAnimations />
           <LanguageDialog />
           <Toaster />
         </CartProvider>
